@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+
+# Environment variables (never commit secrets!)
+.env
+
+# SQLite database (runtime data, not source code)
+database.sqlite
+*.sqlite
+*.db
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Build / cache
+dist/
+build/
+.cache/
+.parcel-cache/
+
+# npm
+package-lock.json

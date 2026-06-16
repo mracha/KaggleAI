@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AuthVault — Dashboard</title>
+  <meta name="description" content="Your AuthVault dashboard. View and manage registered users." />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+
+  <!-- Animated background -->
+  <div class="bg-canvas">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <div class="page dashboard-page">
+
+    <!-- Navbar -->
+    <nav class="navbar">
+      <div class="nav-brand">
+        <div class="brand-icon">🔐</div>
+        <span>AuthVault</span>
+      </div>
+      <div class="nav-right">
+        <div class="nav-avatar" id="nav-avatar">?</div>
+        <button class="btn-logout" id="logout-btn">
+          <span>⎋</span> Logout
+        </button>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+
+      <!-- Welcome Banner -->
+      <div class="welcome-banner">
+        <div class="welcome-avatar" id="welcome-avatar">?</div>
+        <div class="welcome-info">
+          <h2>Hello, <span id="welcome-name">...</span>! 👋</h2>
+          <p id="user-email">Loading your profile…</p>
+        </div>
+        <div class="welcome-tag">● Active Session</div>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-icon purple">👥</div>
+          <div class="stat-info">
+            <div class="stat-value" id="total-users">—</div>
+            <div class="stat-label">Total Users</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon blue">🗄️</div>
+          <div class="stat-info">
+            <div class="stat-value">SQLite</div>
+            <div class="stat-label">Database</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon cyan">⚡</div>
+          <div class="stat-info">
+            <div class="stat-value">JWT</div>
+            <div class="stat-label">Auth Method</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Users Table -->
+      <div class="table-card">
+        <div class="table-header">
+          <div class="table-title">
+            <span class="dot"></span>
+            Registered Users
+            <span class="badge" id="users-count">0</span>
+          </div>
+          <button class="table-refresh" id="refresh-btn" title="Refresh users">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M23 4v6h-6"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+            </svg>
+            Refresh
+          </button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Joined</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="users-tbody">
+              <!-- Skeleton rows -->
+              <tr>
+                <td><span class="skeleton" style="width:20px"></span></td>
+                <td><span class="skeleton" style="width:130px"></span></td>
+                <td><span class="skeleton" style="width:180px"></span></td>
+                <td><span class="skeleton" style="width:90px"></span></td>
+                <td><span class="skeleton" style="width:60px"></span></td>
+              </tr>
+              <tr>
+                <td><span class="skeleton" style="width:20px"></span></td>
+                <td><span class="skeleton" style="width:110px"></span></td>
+                <td><span class="skeleton" style="width:160px"></span></td>
+                <td><span class="skeleton" style="width:90px"></span></td>
+                <td><span class="skeleton" style="width:60px"></span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- API Reference Panel -->
+      <div class="api-panel">
+        <h4>🔌 Available API Endpoints</h4>
+        <div class="api-list">
+          <div class="api-item">
+            <span class="method post">POST</span>
+            <span>/api/auth/signup — Insert new user into database</span>
+          </div>
+          <div class="api-item">
+            <span class="method post">POST</span>
+            <span>/api/auth/login — Authenticate and receive JWT</span>
+          </div>
+          <div class="api-item">
+            <span class="method get">GET</span>
+            <span>/api/users — Fetch all users (requires Bearer token)</span>
+          </div>
+          <div class="api-item">
+            <span class="method get">GET</span>
+            <span>/api/me — Fetch current user profile (requires Bearer token)</span>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>
